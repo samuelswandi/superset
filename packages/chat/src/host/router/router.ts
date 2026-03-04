@@ -39,7 +39,7 @@ export const openAIOAuthCodeInput = z.object({
 
 export const anthropicApiKeyInput = z.object({
 	apiKey: z.string().min(1),
-	baseUrl: z.string().optional(),
+	baseUrl: z.string().min(1).optional(),
 });
 
 export const anthropicEnvConfigInput = z.object({
@@ -48,7 +48,7 @@ export const anthropicEnvConfigInput = z.object({
 
 export const openAIApiKeyInput = z.object({
 	apiKey: z.string().min(1),
-	baseUrl: z.string().optional(),
+	baseUrl: z.string().min(1).optional(),
 });
 
 function resolveWorkspaceSlashCommand(input: { cwd: string; text: string }) {

@@ -35,8 +35,12 @@ function readConfig(configPath: string): PersistedApiKeyBaseUrls {
 		) {
 			return parsed as PersistedApiKeyBaseUrls;
 		}
-	} catch {
+	} catch (error) {
 		// Corrupted/invalid JSON — start fresh
+		console.warn(
+			`[api-key-base-url-storage] Failed to read config at ${configPath}:`,
+			error,
+		);
 	}
 	return { version: 1, providerBaseUrls: {} };
 }

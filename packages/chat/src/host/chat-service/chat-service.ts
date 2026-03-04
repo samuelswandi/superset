@@ -90,10 +90,10 @@ export class ChatService {
 		if (storageMethod === "oauth") {
 			return { authenticated: true, method: "oauth" };
 		}
-		const hasEnvConfig =
-			Object.keys(this.getAnthropicEnvConfig().variables).length > 0;
+		const envConfig = this.getAnthropicEnvConfig();
+		const hasEnvConfig = Object.keys(envConfig.variables).length > 0;
 		if (hasEnvConfig) {
-			const baseUrl = this.getAnthropicEnvConfig().variables.ANTHROPIC_BASE_URL;
+			const baseUrl = envConfig.variables.ANTHROPIC_BASE_URL;
 			return {
 				authenticated: true,
 				method: "env",
